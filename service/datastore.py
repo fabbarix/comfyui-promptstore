@@ -1,9 +1,10 @@
 import yaml
 import os
+import folder_paths as comfy_paths
 from typing import List, Dict, Optional, Union, Any
 
 
-DEFAULT_DATASTORE_FILE = 'user/comfyui-promptstore/promptstore.yaml'
+DEFAULT_DATASTORE_FILE = os.path.join(comfy_paths.get_user_directory(), 'default', 'comfyui-promptstore','promptstore.yaml')
 
 class YamlDatastore:
     """
