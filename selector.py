@@ -34,10 +34,11 @@ class PromptSelector:
             }
         }
 
-    RETURN_TYPES = ("STRING",)
-    RETURN_NAMES = ("Prompt",)
+    RETURN_TYPES = ("STRING", "STRING")
+    RETURN_NAMES = ("Prompt", "Current Prompt")
     FUNCTION = "choose_prompt"
 
     def choose_prompt(self, category, prompt_title, prompt, initial_prompt=""):
         interpolated_prompt = interpolate(initial_prompt, prompt)
-        return [interpolated_prompt]
+        current_prompt = interpolate("", prompt)
+        return [interpolated_prompt, current_prompt]
